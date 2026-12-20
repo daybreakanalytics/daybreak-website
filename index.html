@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daybreak Analytics</title>
+<meta name="claude:search" content="A one-page website for a small data and systems business. It describes reports, dashboards, spreadsheet clean-ups and Microsoft 365 automations, how a fixed-price job works, a sample dashboard and how to get in touch. Warm off-white page with navy text, an amber sun and rising bar chart artwork. Also known as a brochure site or landing page.">
+<meta name="description" content="Daybreak Analytics builds clear reports, dashboards and simple systems for charities, community groups and small businesses in Birmingham. Fixed prices, handed over so your team can run them.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Daybreak Analytics">
+<meta property="og:description" content="Clear reports, dashboards and simple systems for small organisations in Birmingham. Clear data, brighter days.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://daybreakanalytics.co.uk/">
+<style>
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400;font-display:swap;src:url(fonts/plus-jakarta-sans-regular.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-display:swap;src:url(fonts/plus-jakarta-sans-semibold.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-display:swap;src:url(fonts/plus-jakarta-sans-extrabold.woff2) format("woff2")}
+:root{color-scheme:light dark;
+--paper:light-dark(#FBF8F3,#121B2F);--surface:light-dark(#FFFFFF,#1A2640);--ink:light-dark(#1C2B4A,#F3EFE7);
+--muted:light-dark(#5A6478,#AEB6C6);--sky:light-dark(#DCEAF2,#1E3150);--line:light-dark(#E6E0D5,#2A3A58);
+--dawn:#F4A23C;--coral:#E8684A;--coral-text:light-dark(#B8452B,#F08A70);--night:#1C2B4A;--cream:#F3EFE7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans","Segoe UI",Aptos,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.2vw,54px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:19px;line-height:1.3}
+p{margin:0 0 1em}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--dawn);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.lead{font-size:clamp(18px,2vw,20px);color:var(--muted);max-width:36em}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:12px;font-weight:600;text-decoration:none;background:var(--dawn);color:#1C2B4A;border:2px solid var(--dawn)}
+.btn:hover{background:#F7B460}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--dawn);color:#1C2B4A;padding:8px 14px;border-radius:8px;z-index:20}
+.skip:focus{left:16px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:72px}
+.logo{display:block;width:170px;flex:none;color:var(--ink)}
+.logo svg{display:block;width:100%;height:auto}
+.logo .ink{fill:currentColor}.logo .mut{fill:var(--muted)}
+nav{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+nav .btn{color:#1C2B4A;font-size:15px;min-height:44px;padding:8px 16px;margin-left:8px}
+@media(max-width:860px){nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,88px) 0 clamp(48px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero small{display:block;margin-top:20px;color:var(--muted);font-size:15px}
+.art{position:relative;border-radius:24px;overflow:hidden;background:var(--sky);aspect-ratio:1/0.86;box-shadow:0 1px 0 var(--line)}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.card{position:absolute;left:5%;top:6%;width:min(50%,280px);background:var(--surface);color:var(--ink);border-radius:16px;padding:16px 18px;box-shadow:0 12px 30px rgba(28,43,74,.18)}
+.card b{display:block;font-size:15px}
+.card span{display:block;font-size:13px;color:var(--muted)}
+.card .row{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:13px;color:var(--muted)}
+.card .row strong{display:block;font-size:24px;color:var(--ink);line-height:1.1}
+.card .tick{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--dawn) 28%,transparent);padding:4px 10px;border-radius:999px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.card{width:56%;padding:12px 14px}.card .row strong{font-size:20px}}
+
+/* sections */
+section{padding:clamp(56px,8vw,96px) 0}
+.intro{max-width:44em;margin-bottom:40px}
+.intro p{color:var(--muted);font-size:18px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px}
+.svc svg{width:44px;height:44px;margin-bottom:14px}
+.svc p{color:var(--muted);margin:0;font-size:16px}
+
+.band{background:var(--sky)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.ticks li{background:var(--surface);border-radius:14px;padding:16px 18px 16px 52px;position:relative;font-size:16px}
+.ticks li::before{content:"";position:absolute;left:18px;top:19px;width:18px;height:18px;border-radius:50%;background:var(--dawn)}
+.who{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}
+.who li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
+.steps li{position:relative;padding-top:64px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-weight:800;font-size:20px}
+.steps li:last-child::before{background:var(--dawn);color:#1C2B4A}
+.steps p{color:var(--muted);font-size:16px;margin:0}
+.promise{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px 28px;font-weight:600;font-size:16px}
+.promise span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--coral);margin-right:10px;vertical-align:1px}
+
+.demo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,64px);align-items:center}
+.demo figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface);max-height:520px}
+.demo img{display:block;width:100%;height:auto}
+.demo .note{font-size:14px;color:var(--muted)}
+@media(max-width:820px){.demo{grid-template-columns:minmax(0,1fr)}.demo figure{order:2;max-height:420px}}
+
+.about{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.about div{max-width:46em}
+.about .mark{width:clamp(88px,12vw,140px);height:auto;border-radius:28px;background:var(--night);padding:16px}
+.about p{font-size:18px}
+@media(max-width:600px){.about{grid-template-columns:minmax(0,1fr)}}
+
+.contact{background:var(--night);color:var(--cream)}
+.contact h2{color:var(--cream)}
+.contact p{color:#C9CFDB;font-size:18px;max-width:34em}
+.contact .mail{display:inline-block;font-weight:800;font-size:clamp(22px,3.4vw,36px);color:var(--cream);text-decoration:none;border-bottom:3px solid var(--dawn);margin:8px 0 28px;overflow-wrap:anywhere}
+.contact .mail:hover{color:var(--dawn)}
+.contact .actions{display:flex;gap:12px;flex-wrap:wrap}
+.contact .btn.ghost{color:var(--cream);border-color:#3A4B6E}
+.contact .btn.ghost:hover{border-color:var(--cream)}
+.contact .sun{display:flex;gap:clamp(32px,6vw,80px);align-items:center;justify-content:space-between;flex-wrap:wrap}
+.contact .sun svg{width:clamp(120px,18vw,200px);height:auto;flex:none}
+
+footer{background:var(--night);color:#AEB6C6;font-size:14px;border-top:1px solid #2A3A58;padding:28px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}
+footer p{margin:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Daybreak Analytics, back to top"><svg viewBox="0 0 418 120" role="img" aria-label="Daybreak Analytics"><g transform="translate(0,0) scale(1)"><circle cx="94" cy="22" r="16" fill="#F4A23C"/><rect x="14" y="66" width="20" height="28" rx="5" class="ink"/><rect x="42" y="50" width="20" height="44" rx="5" class="ink"/><rect x="70" y="34" width="20" height="60" rx="5" class="ink"/><rect x="4" y="88" width="112" height="10" rx="5" class="ink"/></g><path d="M141.828 66.0V22.79H155.922Q162.94 22.79 168.102 25.573999999999998Q173.264 28.357999999999997 176.106 33.230000000000004Q178.948 38.102000000000004 178.948 44.366Q178.948 50.629999999999995 176.106 55.531Q173.264 60.432 168.102 63.216Q162.94 66.0 155.922 66.0ZM150.818 58.17H156.154Q160.388 58.17 163.462 56.459Q166.536 54.748 168.247 51.644999999999996Q169.958 48.542 169.958 44.366Q169.958 40.132 168.247 37.058Q166.536 33.984 163.462 32.302Q160.388 30.619999999999997 156.154 30.619999999999997H150.818Z M193.274 66.696Q189.852 66.696 187.358 65.594Q184.864 64.492 183.53 62.43300000000001Q182.196 60.374 182.196 57.532Q182.196 54.864 183.414 52.80499999999999Q184.632 50.745999999999995 187.155 49.354Q189.678 47.962 193.448 47.382L203.13400000000001 45.816V52.196L195.014 53.646Q193.15800000000002 53.994 192.17200000000003 54.835Q191.186 55.676 191.186 57.242Q191.186 58.692 192.288 59.504000000000005Q193.39000000000001 60.316 195.014 60.316Q197.16000000000003 60.316 198.78400000000002 59.388000000000005Q200.40800000000002 58.46 201.30700000000002 56.864999999999995Q202.20600000000002 55.269999999999996 202.20600000000002 53.356V45.12Q202.20600000000002 43.322 200.78500000000003 42.104Q199.364 40.885999999999996 196.928 40.885999999999996Q194.608 40.885999999999996 192.839 42.162Q191.07000000000002 43.438 190.258 45.525999999999996L183.298 42.22Q184.226 39.552 186.256 37.638000000000005Q188.286 35.724000000000004 191.128 34.68Q193.97 33.635999999999996 197.334 33.635999999999996Q201.336 33.635999999999996 204.41000000000003 35.086Q207.484 36.536 209.195 39.117000000000004Q210.906 41.698 210.906 45.12V66.0H202.786V60.896L204.758 60.548Q203.366 62.636 201.68400000000003 63.998999999999995Q200.002 65.362 197.91400000000002 66.029Q195.82600000000002 66.696 193.274 66.696Z M221.63600000000002 78.76Q220.24400000000003 78.76 218.93900000000002 78.528Q217.63400000000001 78.296 216.64800000000002 77.774V70.64Q217.46 70.872 218.562 71.04599999999999Q219.66400000000002 71.22 220.592 71.22Q223.144 71.22 224.246 70.031Q225.348 68.842 226.044 67.334L228.19000000000003 62.403999999999996L228.074 69.654L214.15400000000002 34.331999999999994H223.49200000000002L232.71400000000003 59.446H229.234L238.45600000000002 34.331999999999994H247.794L234.222 68.958Q232.94600000000003 72.206 231.09000000000003 74.41Q229.234 76.614 226.88500000000002 77.68700000000001Q224.53600000000003 78.76 221.63600000000002 78.76Z M268.79 66.696Q265.54200000000003 66.696 262.78700000000003 65.507Q260.032 64.318 258.35 61.998L259.162 60.2V66.0H251.042V22.094H259.742V40.364L258.408 38.623999999999995Q259.974 36.245999999999995 262.671 34.940999999999995Q265.368 33.635999999999996 268.848 33.635999999999996Q273.372 33.635999999999996 277.026 35.839999999999996Q280.68 38.044 282.826 41.785Q284.972 45.525999999999996 284.972 50.166Q284.972 54.748 282.855 58.518Q280.738 62.288 277.084 64.49199999999999Q273.43 66.696 268.79 66.696ZM267.746 58.866Q270.182 58.866 272.038 57.763999999999996Q273.894 56.662 274.938 54.69Q275.982 52.718 275.982 50.166Q275.982 47.614000000000004 274.938 45.671Q273.894 43.727999999999994 272.038 42.596999999999994Q270.182 41.465999999999994 267.746 41.465999999999994Q265.426 41.465999999999994 263.599 42.568Q261.772 43.67 260.757 45.642Q259.742 47.614000000000004 259.742 50.166Q259.742 52.718 260.757 54.69Q261.772 56.662 263.599 57.763999999999996Q265.426 58.866 267.746 58.866Z M289.49600000000004 66.0V34.331999999999994H297.61600000000004V41.93L297.03600000000006 40.828Q298.08000000000004 36.82599999999999 300.4870000000001 35.405Q302.89400000000006 33.984 306.20000000000005 33.984H308.05600000000004V41.524H305.33000000000004Q302.14000000000004 41.524 300.168 43.467Q298.196 45.41 298.196 48.948V66.0Z M326.55800000000005 66.696Q321.51200000000006 66.696 317.80000000000007 64.463Q314.088 62.23 312.058 58.459999999999994Q310.028 54.69 310.028 50.108Q310.028 45.352000000000004 312.14500000000004 41.64Q314.26200000000006 37.928 317.85800000000006 35.782Q321.454 33.635999999999996 325.978 33.635999999999996Q329.74800000000005 33.635999999999996 332.648 34.824999999999996Q335.54800000000006 36.013999999999996 337.54900000000004 38.16Q339.55 40.306 340.59400000000005 43.119Q341.63800000000003 45.932 341.63800000000003 49.238Q341.63800000000003 50.166 341.55100000000004 51.065Q341.46400000000006 51.964 341.232 52.602H317.51000000000005V46.221999999999994H336.302L332.184 49.238Q332.764 46.744 332.12600000000003 44.801Q331.48800000000006 42.858000000000004 329.89300000000003 41.727000000000004Q328.29800000000006 40.596000000000004 325.978 40.596000000000004Q323.716 40.596000000000004 322.092 41.698Q320.468 42.8 319.65600000000006 44.946Q318.84400000000005 47.092 319.01800000000003 50.166Q318.78600000000006 52.834 319.65600000000006 54.864000000000004Q320.526 56.894 322.324 58.025Q324.122 59.156 326.67400000000004 59.156Q328.994 59.156 330.64700000000005 58.227999999999994Q332.3 57.3 333.228 55.676L340.18800000000005 58.982Q339.26000000000005 61.302 337.259 63.042Q335.25800000000004 64.782 332.53200000000004 65.739Q329.80600000000004 66.696 326.55800000000005 66.696Z M355.964 66.696Q352.542 66.696 350.048 65.594Q347.554 64.492 346.21999999999997 62.43300000000001Q344.88599999999997 60.374 344.88599999999997 57.532Q344.88599999999997 54.864 346.104 52.80499999999999Q347.322 50.745999999999995 349.845 49.354Q352.368 47.962 356.138 47.382L365.82399999999996 45.816V52.196L357.704 53.646Q355.84799999999996 53.994 354.86199999999997 54.835Q353.876 55.676 353.876 57.242Q353.876 58.692 354.97799999999995 59.504000000000005Q356.08 60.316 357.704 60.316Q359.84999999999997 60.316 361.47399999999993 59.388000000000005Q363.09799999999996 58.46 363.99699999999996 56.864999999999995Q364.89599999999996 55.269999999999996 364.89599999999996 53.356V45.12Q364.89599999999996 43.322 363.47499999999997 42.104Q362.054 40.885999999999996 359.618 40.885999999999996Q357.298 40.885999999999996 355.529 42.162Q353.76 43.438 352.948 45.525999999999996L345.988 42.22Q346.916 39.552 348.946 37.638000000000005Q350.976 35.724000000000004 353.818 34.68Q356.65999999999997 33.635999999999996 360.024 33.635999999999996Q364.02599999999995 33.635999999999996 367.09999999999997 35.086Q370.174 36.536 371.885 39.117000000000004Q373.596 41.698 373.596 45.12V66.0H365.476V60.896L367.448 60.548Q366.056 62.636 364.374 63.998999999999995Q362.692 65.362 360.604 66.029Q358.51599999999996 66.696 355.964 66.696Z M379.396 66.0V22.094H388.096V50.224L384.848 49.18L398.826 34.331999999999994H409.55600000000004L398.072 47.092L409.49800000000005 66.0H399.63800000000003L390.06800000000004 49.934L395.11400000000003 48.658L385.428 59.214L388.096 54.168V66.0Z" class="ink"/><path d="M140.2035 98.0 145.0505 84.2175H147.7515L152.5985 98.0H150.2675L149.213 94.9105H143.6075L142.5345 98.0ZM144.2365 92.968H148.547L146.105 85.753H146.7155Z M159.0365 98.0V84.2175H160.79399999999998L168.527 94.892L167.6945 95.0215V84.2175H169.85899999999998V98.0H168.1015L160.424 87.2515L161.21949999999998 87.1035V98.0Z M176.297 98.0 181.144 84.2175H183.845L188.692 98.0H186.36100000000002L185.3065 94.9105H179.701L178.62800000000001 98.0ZM180.33 92.968H184.6405L182.1985 85.753H182.809Z M195.13 98.0V84.2175H197.313V96.0575H203.27V98.0Z M211.743 98.0V91.784L207.0255 84.2175H209.486L213.26 90.341H212.3905L216.14600000000002 84.2175H218.6065L213.9075 91.784V98.0Z M227.4865 98.0V86.16H223.8235V84.2175H233.2585V86.16H229.651V98.0Z M239.6965 98.0V84.2175H241.87949999999998V98.0Z M255.95799999999997 98.222Q254.49649999999997 98.222 253.24774999999997 97.68549999999999Q251.99899999999997 97.149 251.08324999999996 96.19624999999999Q250.1675 95.2435 249.6495 93.9485Q249.1315 92.6535 249.1315 91.0995Q249.1315 89.564 249.64024999999998 88.25975Q250.14899999999997 86.9555 251.07399999999996 86.00274999999999Q251.99899999999997 85.05 253.2385 84.52275Q254.47799999999998 83.99549999999999 255.95799999999997 83.99549999999999Q257.41949999999997 83.99549999999999 258.57574999999997 84.495Q259.73199999999997 84.9945 260.5275 85.79925Q261.323 86.604 261.67449999999997 87.5475L259.71349999999995 88.4725Q259.2695 87.3625 258.29825 86.66874999999999Q257.327 85.975 255.95799999999997 85.975Q254.58899999999997 85.975 253.53449999999998 86.6225Q252.47999999999996 87.27 251.89724999999999 88.417Q251.31449999999998 89.564 251.31449999999998 91.0995Q251.31449999999998 92.635 251.89724999999999 93.79125Q252.47999999999996 94.9475 253.53449999999998 95.58575Q254.58899999999997 96.224 255.95799999999997 96.224Q257.327 96.224 258.29825 95.5395Q259.2695 94.855 259.71349999999995 93.745L261.67449999999997 94.67Q261.323 95.595 260.5275 96.40899999999999Q259.73199999999997 97.223 258.57574999999997 97.7225Q257.41949999999997 98.222 255.95799999999997 98.222Z M273.5515 98.222Q272.2565 98.222 271.1465 97.73175Q270.0365 97.2415 269.2595 96.3905Q268.4825 95.5395 268.1125 94.4295L269.9625 93.6525Q270.462 94.929 271.424 95.6135Q272.38599999999997 96.298 273.644 96.298Q274.384 96.298 274.93899999999996 96.06675Q275.49399999999997 95.8355 275.79925 95.41Q276.1045 94.9845 276.1045 94.4295Q276.1045 93.671 275.679 93.227Q275.2535 92.783 274.421 92.524L271.831 91.71Q270.277 91.229 269.46299999999997 90.23925Q268.649 89.2495 268.649 87.9175Q268.649 86.752 269.22249999999997 85.87325Q269.796 84.9945 270.80425 84.495Q271.8125 83.99549999999999 273.1075 83.99549999999999Q274.347 83.99549999999999 275.3645 84.43025Q276.382 84.865 277.11275 85.6235Q277.8435 86.382 278.1765 87.381L276.3635 88.1765Q275.9565 87.08500000000001 275.09625 86.493Q274.236 85.901 273.1075 85.901Q272.423 85.901 271.905 86.13225Q271.387 86.3635 271.10024999999996 86.79825Q270.8135 87.233 270.8135 87.8065Q270.8135 88.4725 271.239 88.9905Q271.6645 89.5085 272.534 89.7675L274.93899999999996 90.526Q276.58549999999997 91.0255 277.418 91.95975Q278.2505 92.894 278.2505 94.2815Q278.2505 95.4285 277.64925 96.31649999999999Q277.048 97.2045 275.9935 97.71324999999999Q274.93899999999996 98.222 273.5515 98.222Z" class="mut"/></svg></a>
+    <nav aria-label="Main">
+      <a href="#services">What I build</a>
+      <a href="#how">How it works</a>
+      <a href="#example">Example</a>
+      <a href="#about">About</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Clear reports and simple systems that give you your time back.</h1>
+      <p class="lead">Daybreak Analytics helps charities, community groups and small businesses turn spreadsheets that have grown out of control into clear, reliable information. Every job has a fixed price agreed up front, and you own what I build.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:dan@daybreakanalytics.co.uk?subject=Enquiry%20from%20your%20website">Email Dan</a>
+        <a class="btn ghost" href="#example">See an example</a>
+      </div>
+      <small>Based in Birmingham. Working in person across the West Midlands, or remotely.</small>
+    </div>
+    <div class="art" role="img" aria-label="Illustration: a sun rising behind a bar chart, with a finished report card in front">
+      <svg viewBox="0 0 600 516" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#DCEAF2"/><stop offset=".62" stop-color="#FBE3C2"/><stop offset="1" stop-color="#F8C88A"/>
+          </linearGradient>
+          <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F4A23C" stop-opacity=".55"/><stop offset="1" stop-color="#F4A23C" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="600" height="516" fill="url(#sky)"/>
+        <circle cx="452" cy="150" r="150" fill="url(#glow)"/>
+        <circle cx="452" cy="150" r="58" fill="#F4A23C"/>
+        <g stroke="#1C2B4A" stroke-opacity=".08" stroke-width="2">
+          <line x1="0" y1="120" x2="600" y2="120"/><line x1="0" y1="200" x2="600" y2="200"/><line x1="0" y1="280" x2="600" y2="280"/><line x1="0" y1="360" x2="600" y2="360"/>
+        </g>
+        <g fill="#1C2B4A">
+          <rect x="150" y="330" width="58" height="150" rx="12"/>
+          <rect x="232" y="276" width="58" height="204" rx="12"/>
+          <rect x="314" y="226" width="58" height="254" rx="12"/>
+          <rect x="396" y="246" width="58" height="234" rx="12" fill="#E8684A"/>
+          <rect x="478" y="192" width="58" height="288" rx="12"/>
+          <rect x="0" y="468" width="600" height="48" fill="#1C2B4A"/>
+        </g>
+        <polyline points="179,300 261,246 343,196 425,214 507,160" fill="none" stroke="#FBF8F3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#FBF8F3"><circle cx="179" cy="300" r="8"/><circle cx="261" cy="246" r="8"/><circle cx="343" cy="196" r="8"/><circle cx="425" cy="214" r="8"/><circle cx="507" cy="160" r="8"/></g>
+      </svg>
+      <div class="card">
+        <b>Quarterly funder report</b>
+        <span>Refreshed from your spreadsheet</span>
+        <div class="row"><div><strong>412</strong>people supported</div><div><strong>38</strong>sessions run</div></div>
+        <div class="tick">Ready to send</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="intro">
+      <h2>What I build</h2>
+      <p>Practical tools, built around the way your team already works. Most use software you probably have already, like Excel, Power BI and Microsoft 365.</p>
+    </div>
+    <div class="grid4">
+      <div class="svc">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="4" width="32" height="36" rx="6" fill="#DCEAF2"/><rect x="12" y="24" width="5" height="10" rx="2" fill="#1C2B4A"/><rect x="20" y="18" width="5" height="16" rx="2" fill="#1C2B4A"/><rect x="28" y="12" width="5" height="22" rx="2" fill="#F4A23C"/></svg>
+        <h3>Impact and funder reports</h3>
+        <p>The numbers and charts your funders and trustees ask for, pulled together from your records in minutes rather than days.</p>
+      </div>
+      <div class="svc">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="7" width="38" height="28" rx="6" fill="#DCEAF2"/><polyline points="9,27 17,20 24,23 34,13" fill="none" stroke="#1C2B4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="13" r="3.5" fill="#F4A23C"/><rect x="15" y="37" width="14" height="3" rx="1.5" fill="#1C2B4A"/></svg>
+        <h3>Dashboards</h3>
+        <p>One clear page in Power BI or Excel, so managers and boards can see how things are going at a glance.</p>
+      </div>
+      <div class="svc">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="6" width="36" height="32" rx="6" fill="#DCEAF2"/><g fill="#1C2B4A"><rect x="9" y="12" width="26" height="4" rx="2"/><rect x="9" y="20" width="26" height="4" rx="2"/><rect x="9" y="28" width="16" height="4" rx="2"/></g><circle cx="33" cy="30" r="6" fill="#F4A23C"/><polyline points="30,30 32.4,32.4 36,28" fill="none" stroke="#1C2B4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Spreadsheet clean-up</h3>
+        <p>Duplicate, out-of-date and scattered records merged into one tidy list or simple database you can actually trust.</p>
+      </div>
+      <div class="svc">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="8" width="14" height="12" rx="4" fill="#DCEAF2"/><rect x="26" y="24" width="14" height="12" rx="4" fill="#DCEAF2"/><path d="M18 14h6a5 5 0 0 1 5 5v5" fill="none" stroke="#1C2B4A" stroke-width="3" stroke-linecap="round"/><polyline points="25,20 29,24 33,20" fill="none" stroke="#1C2B4A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="14" r="3" fill="#F4A23C"/><circle cx="33" cy="30" r="3" fill="#1C2B4A"/></svg>
+        <h3>Microsoft 365 forms and automations</h3>
+        <p>Online forms, shared lists and small automations with Forms, Lists, Power Automate and SharePoint that take the copying and pasting out of admin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="who">
+  <div class="wrap split">
+    <div>
+      <h2>Who I work with</h2>
+      <p class="lead">Small organisations that do important work and don't have a data team. If your information lives in a handful of spreadsheets and reporting takes longer than it should, I can help.</p>
+      <ul class="who">
+        <li>Charities</li><li>Community groups</li><li>Social enterprises</li><li>Small businesses</li>
+      </ul>
+    </div>
+    <ul class="ticks" aria-label="Signs I could help">
+      <li>Pulling a report together takes days of copying between files.</li>
+      <li>Different people keep their own version of the same spreadsheet.</li>
+      <li>You're not sure the numbers you send to funders or your board are right.</li>
+      <li>Information arrives on paper or by email and has to be typed in again.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="intro">
+      <h2>How it works</h2>
+      <p>Simple, with no surprises. You'll know what you're getting and what it costs before any work starts.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>A free chat</h3><p>We talk for about 30 minutes, in person or online, about what's taking up your time and what you'd like to see.</p></li>
+      <li><h3>A fixed-price plan</h3><p>I send a short written plan: what I'll build, how long it will take and one fixed price. No hourly meter running.</p></li>
+      <li><h3>The build</h3><p>I build it using your real data, checking in with you along the way so it fits how you work.</p></li>
+      <li><h3>Handover</h3><p>You get the finished tool, a plain-English guide and a walkthrough, so your team can run it without me.</p></li>
+    </ol>
+    <div class="promise"><span>Fixed price, agreed up front</span><span>You own everything I build</span><span>Your data handled carefully and kept private</span></div>
+  </div>
+</section>
+
+<section class="band" id="example">
+  <div class="wrap demo">
+    <div>
+      <h2>See the kind of thing I build</h2>
+      <p class="lead">This sample impact dashboard is for a made-up youth charity. It shows attendance, outcomes and funding on one page, and it updates when the spreadsheet behind it changes.</p>
+      <p><a class="btn" href="demo.html">Open the sample dashboard</a></p>
+      <p class="note">All names and figures in the sample are invented.</p>
+    </div>
+    <figure><a href="demo.html" aria-label="Open the sample dashboard"><img src="demo-preview.jpg" width="960" height="1200" alt="Preview of the sample impact dashboard, with headline figures, charts of attendance and outcomes, and a funding summary." loading="lazy"></a></figure>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="94" cy="22" r="16" fill="#F4A23C"/><g fill="#F3EFE7"><rect x="14" y="66" width="20" height="28" rx="5"/><rect x="42" y="50" width="20" height="44" rx="5"/><rect x="70" y="34" width="20" height="60" rx="5"/><rect x="4" y="88" width="112" height="10" rx="5"/></g></svg>
+    <div>
+      <h2>Hello, I'm Dan</h2>
+      <p>I'm a data analyst based in Birmingham. In my day job I work with Excel, Power BI and SQL every day, and I'm completing a Level 4 Data Analyst apprenticeship. I've always been the person who builds the spreadsheet, the report or the small tool that saves everyone time.</p>
+      <p>I started Daybreak Analytics to do that for organisations that don't have a data team of their own. It's just me, so you deal with the person doing the work, and I'll explain things in plain English rather than jargon.</p>
+      <p>Outside work I volunteer, planning and running large events, so I know how stretched small teams and their volunteers can be.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap sun">
+    <div>
+      <h2>Let's talk about your data</h2>
+      <p>Tell me a little about your organisation and what's taking up your time. I'll reply within two working days to arrange a free, no-obligation chat.</p>
+      <a class="mail" href="mailto:dan@daybreakanalytics.co.uk?subject=Enquiry%20from%20your%20website">dan@daybreakanalytics.co.uk</a>
+      <div class="actions">
+        <a class="btn" href="mailto:dan@daybreakanalytics.co.uk?subject=Enquiry%20from%20your%20website">Send an email</a>
+        <a class="btn ghost" href="https://www.linkedin.com/company/daybreak-analytics-uk/" rel="noopener">Daybreak on LinkedIn</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="94" cy="22" r="16" fill="#F4A23C"/><g fill="#F3EFE7"><rect x="14" y="66" width="20" height="28" rx="5"/><rect x="42" y="50" width="20" height="44" rx="5"/><rect x="70" y="34" width="20" height="60" rx="5"/><rect x="4" y="88" width="112" height="10" rx="5"/></g></svg>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Daybreak Analytics, Birmingham. Clear data, brighter days.</p>
+    <p>This site uses no cookies or tracking. If you email me, I'll only use your details to reply.</p>
+  </div>
+</footer>
+</body>
+</html>
