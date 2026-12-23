@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daybreak Analytics</title>
-<meta name="claude:search" content="A one-page website for a small data and systems business. It describes reports, dashboards, spreadsheet clean-ups and Microsoft 365 automations, how a fixed-price job works, a sample dashboard and how to get in touch. Warm off-white page with navy text, an amber sun and rising bar chart artwork. Also known as a brochure site or landing page.">
+<meta name="claude:search" content="A one-page website for a small data and systems business. It describes reports, dashboards, spreadsheet clean-ups and Microsoft 365 automations, how a fixed-price job works, starting prices with not-for-profit rates, common questions, a sample dashboard and how to get in touch by email. Warm off-white page with navy text, an amber sun and rising bar chart artwork. Also known as a brochure site or landing page.">
 <meta name="description" content="Daybreak Analytics builds clear reports, dashboards and simple systems for charities, community groups and small businesses in Birmingham. Fixed prices, handed over so your team can run them.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -51,7 +51,7 @@ nav{margin-left:auto;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;color:var(--muted)}
 nav a:hover{color:var(--ink)}
 nav .btn{color:#1C2B4A;font-size:15px;min-height:44px;padding:8px 16px;margin-left:8px}
-@media(max-width:860px){nav a:not(.btn){display:none}}
+@media(max-width:1020px){nav a:not(.btn){display:none}}
 
 /* hero */
 .hero{padding:clamp(40px,7vw,88px) 0 clamp(48px,7vw,96px)}
@@ -118,6 +118,36 @@ section{padding:clamp(56px,8vw,96px) 0}
 .contact .sun{display:flex;gap:clamp(32px,6vw,80px);align-items:center;justify-content:space-between;flex-wrap:wrap}
 .contact .sun svg{width:clamp(120px,18vw,200px);height:auto;flex:none}
 
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-bottom:40px}
+.price{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.price h3{font-size:17px;margin-bottom:6px}
+.price .amt{font-weight:800;font-size:clamp(28px,3.4vw,36px);line-height:1.1;margin:6px 0 4px}
+.price .nfp{font-size:15px;color:var(--muted);margin:0 0 10px}
+.price p{font-size:15px;color:var(--muted);margin:0}
+.price.free .amt{color:var(--ink)}
+.price.free{background:var(--sky);border-color:transparent}
+.ptable{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,56px);align-items:start}
+@media(max-width:820px){.ptable{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;font-weight:600;color:var(--muted)}
+td:not(:first-child),th:not(:first-child){text-align:right;white-space:nowrap}
+@media(max-width:600px){th,td{padding:10px 6px;font-size:15px}th{font-size:13px}td small{font-size:13px}th:not(:first-child){white-space:normal;width:5.5em}}
+td small{display:block;color:var(--muted);font-size:14px}
+.nfpbox{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--dawn);border-radius:14px;padding:22px}
+.nfpbox h3{margin-bottom:8px}
+.nfpbox p,.nfpbox li{font-size:16px;color:var(--muted)}
+.nfpbox ul{margin:0 0 12px;padding-left:20px}
+.fine{font-size:15px;color:var(--muted);margin-top:24px}
+.faq{max-width:52em;display:grid;gap:12px}
+.faq details{background:var(--surface);border-radius:14px;padding:0 20px}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;padding:18px 28px 18px 0;list-style:none;position:relative;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:14px;font-size:24px;font-weight:400;color:var(--muted)}
+.faq details[open] summary::after{content:"\2013"}
+.faq summary:focus-visible{outline:3px solid var(--dawn);outline-offset:3px;border-radius:6px}
+.faq details p{color:var(--muted);font-size:16px;margin:0 0 18px}
+
 footer{background:var(--night);color:#AEB6C6;font-size:14px;border-top:1px solid #2A3A58;padding:28px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between}
 footer p{margin:0}
@@ -132,6 +162,8 @@ footer p{margin:0}
       <a href="#services">What I build</a>
       <a href="#how">How it works</a>
       <a href="#example">Example</a>
+      <a href="#prices">Prices</a>
+      <a href="#questions">Questions</a>
       <a href="#about">About</a>
       <a class="btn" href="#contact">Get in touch</a>
     </nav>
@@ -259,6 +291,68 @@ footer p{margin:0}
       <p class="note">All names and figures in the sample are invented.</p>
     </div>
     <figure><a href="demo.html" aria-label="Open the sample dashboard"><img src="demo-preview.jpg" width="960" height="1200" alt="Preview of the sample impact dashboard, with headline figures, charts of attendance and outcomes, and a funding summary." loading="lazy"></a></figure>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Prices</h2>
+      <p>Every project gets one fixed price in writing before any work starts, and it won't change unless you ask for something different. These starting prices help you see whether it's likely to fit your budget.</p>
+    </div>
+    <div class="prices">
+      <div class="price free"><h3>First chat and written plan</h3><div class="amt">Free</div><p>About 30 minutes to talk it through, then a written plan with a fixed price. No obligation.</p></div>
+      <div class="price"><h3>Builds</h3><div class="amt">From £250</div><p class="nfp">From £200 for not-for-profits</p><p>The report, dashboard, spreadsheet or system itself.</p></div>
+      <div class="price"><h3>Handover</h3><div class="amt">Included</div><p class="nfp">Fuller options from £150 (£120)</p><p>A walkthrough and a short written guide come with every build.</p></div>
+      <div class="price"><h3>Support afterwards</h3><div class="amt">From £45</div><p class="nfp">a month, or £50 an hour (£36 or £40)</p><p>Entirely optional. Many clients don't need it.</p></div>
+    </div>
+    <div class="ptable">
+      <table>
+        <caption class="fine" style="caption-side:bottom;text-align:left">Starting prices for a small project. Larger projects cost more, and you'll always know the price first.</caption>
+        <thead><tr><th scope="col">Type of build</th><th scope="col">Standard, from</th><th scope="col">Not-for-profit, from</th></tr></thead>
+        <tbody>
+          <tr><td>Spreadsheet clean-up<small>Merging lists, removing duplicates and fixing errors</small></td><td>£250</td><td>£200</td></tr>
+          <tr><td>Excel tool or tracker<small>Budgets, bookings, stock and similar</small></td><td>£300</td><td>£240</td></tr>
+          <tr><td>Excel dashboard<small>One page of charts and headline figures</small></td><td>£400</td><td>£320</td></tr>
+          <tr><td>Repeatable report<small>Funder, impact, board or management reports</small></td><td>£500</td><td>£400</td></tr>
+          <tr><td>Online forms and lists<small>Replacing paper or emailed forms</small></td><td>£250</td><td>£200</td></tr>
+          <tr><td>Automation<small>Reminders, approvals and moving data between files</small></td><td>£250</td><td>£200</td></tr>
+          <tr><td>Power BI dashboard<small>Interactive, with filters and scheduled updates</small></td><td>£600</td><td>£480</td></tr>
+          <tr><td>Simple database<small>One central record of people, bookings or cases</small></td><td>£600</td><td>£480</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <div class="nfpbox">
+          <h3>Not-for-profit prices are 20% lower</h3>
+          <p>Same work, same handover, same support. They apply to:</p>
+          <ul>
+            <li>registered charities and community interest companies</li>
+            <li>charitable and community benefit societies</li>
+            <li>constituted community and voluntary groups, whatever their size</li>
+            <li>other organisations whose rules put profits back into their purpose</li>
+          </ul>
+          <p>Not sure if you qualify? Just ask.</p>
+        </div>
+        <p class="fine">Daybreak Analytics isn't VAT registered, so no VAT is added. Meetings in Birmingham are free of travel charges. For the full pricing guide, just <a href="mailto:dan@daybreakanalytics.co.uk?subject=Pricing%20guide%20request">email me</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="questions">
+  <div class="wrap">
+    <div class="intro"><h2>Common questions</h2></div>
+    <div class="faq">
+      <details><summary>What happens after you hand it over?</summary><p>If something doesn't work the way your plan described, I'll fix it free of charge for 30 days. After that, support is optional: pay as you go at £50 an hour (£40 for not-for-profits), or a monthly plan from £45 (£36) if you'd like to know I'm there.</p></details>
+      <details><summary>Can we make changes later?</summary><p>Yes. A small change, such as a new filter or drop-down option, is £50 (£40). A medium change, such as a new chart or report section, is £150 (£120). Anything bigger gets its own fixed quote. On a monthly plan, small changes can come out of your included time.</p></details>
+      <details><summary>Will we need to buy new software?</summary><p>Often not. Excel, Microsoft Forms, Lists, SharePoint and standard automations come with most Microsoft 365 business plans, and I can work with Google Workspace too. If something extra is needed, such as Power BI licences for sharing dashboards, I'll tell you before you commit. Licences are always in your name, and eligible charities can get large discounts from Microsoft.</p></details>
+      <details><summary>Who owns what you build?</summary><p>You do, once it's paid for. It's built in your own accounts and files, with a guide so your team can run it without me.</p></details>
+      <details><summary>How do you look after our data?</summary><p>I only ask for the information the job needs, and I'll suggest using anonymised or summary data where that works. Whenever personal information is involved, we sign a data processing agreement before I start.</p></details>
+      <details><summary>We're applying for a grant to pay for this. Can you help?</summary><p>Yes. I can write up the plan and costs for your application at no charge, and hold the price for up to six months while you wait for a decision.</p></details>
+      <details><summary>Do you charge for travel?</summary><p>Not in Birmingham. Further afield it's 55p a mile or a standard train fare, agreed with you first. A lot of the work can be done online too.</p></details>
+      <details><summary>Do you offer Excel or Power BI training?</summary><p>Not general training. Every handover includes a walkthrough of what I've built for you, and you can add more walkthroughs for new or absent staff.</p></details>
+      <details><summary>How does payment work?</summary><p>Projects under £500 are invoiced in full at handover. For £500 and over it's half at the start and half at handover. Payment is by bank transfer within 30 days.</p></details>
+    </div>
   </div>
 </section>
 
